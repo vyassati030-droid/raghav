@@ -1,0 +1,6 @@
+{
+  "name": "कैंची धाम — नीम करोली बाबा",
+  "description": "नीम करोली बाबा (कैंची धाम) का भक्ति ऐप — दर्शन फोटो संग्रह, 108 रुद्राक्ष जप माला, संपूर्ण हनुमान चालीसा, भजन, अमृत वचन और भक्ति स्वर पाठ। Chrome और Google पर इंस्टॉल योग्य PWA।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

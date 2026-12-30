@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Tiro Devanagari Hindi", Georgia, serif;
+  --font-body: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-canvas: #F8F2E7;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #EFE5D4;
+  --bg-warm-glow: radial-gradient(circle at 20% 0%, rgba(217, 119, 6, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(180, 83, 9, 0.06), transparent 40%);
+  --ink-primary: #221710;
+  --ink-muted: #675749;
+  --border-hairline: #E0D2BC;
+  --accent-saffron: #A84408;
+  --accent-saffron-hover: #8C3605;
+  --accent-soft: #FDECC8;
+  --accent-soft-text: #7A2E06;
+}
+
+.dark {
+  --bg-canvas: #16100C;
+  --bg-surface: #211812;
+  --bg-muted: #2C2017;
+  --bg-warm-glow: radial-gradient(circle at 25% 0%, rgba(245, 158, 11, 0.12), transparent 45%),
+    radial-gradient(circle at 80% 15%, rgba(180, 83, 9, 0.1), transparent 40%);
+  --ink-primary: #F8EFE2;
+  --ink-muted: #C2B09B;
+  --border-hairline: #3C2D22;
+  --accent-saffron: #D97706;
+  --accent-saffron-hover: #B45309;
+  --accent-soft: #3D2510;
+  --accent-soft-text: #FCD34D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image: var(--bg-warm-glow);
+    color: var(--ink-primary);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gentleFade {
+  from { opacity: 0; transform: scale(1.015); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-darshan {
+  animation: gentleFade 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-darshan {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
